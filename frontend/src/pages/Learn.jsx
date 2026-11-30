@@ -1,4 +1,5 @@
-import { ArrowDown, Heart, ShieldAlert, Wallet } from 'lucide-react';
+import { ArrowDown, ArrowUp, Heart, ShieldAlert, Wallet } from 'lucide-react';
+import { useState } from 'react';
 import { useLang } from '../context/LanguageContext.jsx';
 
 const topics = [
@@ -57,6 +58,7 @@ const details = [
 
 export function Learn() {
   const { t } = useLang();
+  const [openTopic, setOpenTopic] = useState(null);
 
   return (
     <div className="page container learn-page">
@@ -67,59 +69,54 @@ export function Learn() {
       </header>
 
       <div className="learn-grid">
-        {topics.map(({ icon: Icon, title, summary, id }, index) => (
-          <article className="learn-card" key={id}>
-            <div className="learn-card-top">
-              <span className="awareness-icon" aria-hidden="true">
-                <Icon size={21} />
-              </span>
-              <span className="learn-number">0{index + 1}</span>
-            </div>
-            <h2>{t[title]}</h2>
-            <p className="learn-explanation">{t[summary]}</p>
-            <a className="text-link learn-link" href={`#${id}`}>
-              {t.learnMore}
-              <ArrowDown size={16} aria-hidden="true" />
-            </a>
-          </article>
-        ))}
-      </div>
-
-      <div className="learn-detail-list">
-        {details.map(({ id, title, icon: Icon, groups }) => (
-          <section
-            className="learn-detail"
-            id={id}
-            key={id}
-            aria-labelledby={`${id}-title`}
-          >
-            <div className="learn-detail-heading">
-              <span className="awareness-icon" aria-hidden="true">
-                <Icon size={21} />
-              </span>
-              <div>
-                <div className="eyebrow">{t.learnFullDetails}</div>
-                <h2 id={`${id}-title`}>{t[title]}</h2>
+        {topics.map(({ icon: Icon, title, summary, id }, index) => {
+          const topic = details.find((item) => item.id === id);
+          const isOpen = openTopic === id;
+          return (
+            <article className={`learn-card${isOpen ? ' is-open' : ''}`} key={id}>
+              <div className="learn-card-top">
+                <span className="awareness-icon" aria-hidden="true">
+                  <Icon size={21} />
+                </span>
+                <span className="learn-number">0{index + 1}</span>
               </div>
-            </div>
-            <div className="learn-detail-grid">
-              {groups.map(({ heading, items }) => (
-                <section className="learn-detail-block" key={heading}>
-                  <h3>{t[heading]}</h3>
-                  {Array.isArray(t[items]) ? (
-                    <ul>
-                      {t[items].map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <p>{t[items]}</p>
-                  )}
-                </section>
-              ))}
-            </div>
-          </section>
-        ))}
+              <h2>{t[title]}</h2>
+              <p className="learn-explanation">{t[summary]}</p>
+              <button
+                className="text-link learn-link"
+                type="button"
+                aria-expanded={isOpen}
+                aria-controls={`${id}-details`}
+                onClick={() => setOpenTopic(isOpen ? null : id)}
+              >
+                {isOpen ? t.learnLess : t.learnMore}
+                {isOpen ? (
+                  <ArrowUp size={16} aria-hidden="true" />
+                ) : (
+                  <ArrowDown size={16} aria-hidden="true" />
+                )}
+              </button>
+              {isOpen && (
+                <div className="learn-inline-details" id={`${id}-details`}>
+                  {topic.groups.map(({ heading, items }) => (
+                    <section className="learn-detail-block" key={heading}>
+                      <h3>{t[heading]}</h3>
+                      {Array.isArray(t[items]) ? (
+                        <ul>
+                          {t[items].map((item) => (
+                            <li key={item}>{item}</li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p>{t[items]}</p>
+                      )}
+                    </section>
+                  ))}
+                </div>
+              )}
+            </article>
+          );
+        })}
       </div>
 
       <div className="notice learn-notice">{t.learnNotice}</div>

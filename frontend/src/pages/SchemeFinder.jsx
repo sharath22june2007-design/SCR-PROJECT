@@ -57,7 +57,9 @@ export function Finder() {
         <div className="form-grid">
           <label>
             {t.age}
-            <span className="field-help">Enter your age in completed years.</span>
+            <span className="field-help">
+              <strong>{t.whyWeAsk}:</strong> {t.ageHelp}
+            </span>
             <input
               name="age"
               type="number"
@@ -71,7 +73,9 @@ export function Finder() {
           </label>
           <label>
             {t.occupation}
-            <span className="field-help">Choose the closest description.</span>
+            <span className="field-help">
+              <strong>{t.whyWeAsk}:</strong> {t.occupationHelp}
+            </span>
             <select name="occupation" required value={form.occupation} onChange={change}>
               <option value="">{t.select}</option>
               {occupations.map(([v, l]) => (
@@ -83,6 +87,9 @@ export function Finder() {
           </label>
           <label>
             {t.stateLabel}
+            <span className="field-help">
+              <strong>{t.whyWeAsk}:</strong> {t.stateHelp}
+            </span>
             <select name="state" value={form.state} onChange={change}>
               <option>Karnataka</option>
               <option>Other</option>
@@ -90,7 +97,9 @@ export function Finder() {
           </label>
           <label>
             {t.income}
-            <span className="field-help">{t.incomeHelp}</span>
+            <span className="field-help">
+              <strong>{t.whyWeAsk}:</strong> {t.incomeHelp}
+            </span>
             <input
               name="income"
               type="number"
@@ -102,6 +111,9 @@ export function Finder() {
           </label>
           <label className="wide">
             {t.benefit}
+            <span className="field-help">
+              <strong>{t.whyWeAsk}:</strong> {t.benefitHelp}
+            </span>
             <select name="category" value={form.category} onChange={change}>
               <option value="all">{t.all}</option>
               {categories.map((c) => (
