@@ -1,4 +1,4 @@
-# Worker Benefits Navigator
+# Sahaya
 
 A responsive information portal for exploring selected Central Government and Karnataka worker welfare schemes. It offers preliminary matching only; it does not enroll applicants or guarantee eligibility. Scheme details change. Always confirm current terms with the linked official authority.
 

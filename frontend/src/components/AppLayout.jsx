@@ -19,7 +19,7 @@ export function AppLayout({ children }) {
               <ShieldCheck size={21} />
             </span>
             <span>
-              Worker Benefits Navigator
+              Sahaya
               <span className="brand-sub">{t.homeSub}</span>
             </span>
           </Link>
@@ -69,7 +69,7 @@ export function AppLayout({ children }) {
               <span className="brandmark">
                 <ShieldCheck size={20} />
               </span>
-              <span>Worker Benefits Navigator</span>
+              <span>Sahaya</span>
             </Link>
             <p>{t.footer}</p>
           </div>
@@ -80,7 +80,7 @@ export function AppLayout({ children }) {
             <Link to="/about">{t.about}</Link>
           </div>
         </div>
-        <div className="container footnote">© 2026 Worker Benefits Navigator</div>
+        <div className="container footnote">© 2026 Sahaya</div>
       </footer>
     </>
   );

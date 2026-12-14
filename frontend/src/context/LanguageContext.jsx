@@ -119,7 +119,7 @@ const copy = {
     field: 'Comparison',
     aboutTitle: 'About this project',
     aboutText:
-      'Worker Benefits Navigator brings selected public scheme information into a clear, guided experience for workers in the unorganised sector.',
+      'Sahaya brings selected public scheme information into a clear, guided experience for workers in the unorganised sector.',
     problem: 'The problem',
     problemText:
       'Information about benefits, eligibility, contributions and application channels is spread across multiple sources and can be hard to interpret.',
